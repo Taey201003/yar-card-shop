@@ -96,7 +96,7 @@ footer{border-top:1px solid var(--line);color:var(--mute);font-size:13px;padding
 <aside class="sheet" id="sheet" aria-label="장바구니">
   <div class="row" style="justify-content:space-between"><h2>장바구니</h2><button class="btn" id="closecart">닫기</button></div>
   <div class="lines" id="lines"></div>
-  <div class="total"><span>합계</span><span id="sum">0원</span></div>
+  <div class="total"><span>합계</span><span id="sum">0동</span></div>
   <textarea class="order" id="order" readonly aria-label="주문서"></textarea>
   <button class="btn pri" id="copy">주문서 복사</button>
 </aside>
@@ -108,7 +108,7 @@ footer{border-top:1px solid var(--line);color:var(--mute);font-size:13px;padding
       <div><label for="f-rar">레어도</label><select id="f-rar"><option>C</option><option>U</option><option>R</option><option>RR</option><option>SR</option><option selected>SAR</option><option>UR</option><option>프로모</option></select></div></div>
     <div class="two"><div><label for="f-cond">상태</label><select id="f-cond"><option>미개봉</option><option selected>S급</option><option>A급</option><option>B급</option><option>PSA 10</option><option>PSA 9</option></select></div>
       <div><label for="f-type">속성 색</label><select id="f-type"><option value="#fde2d4">불</option><option value="#d6ecfb">물</option><option value="#e3f4d2">풀</option><option value="#fdf1b8">전기</option><option value="#ead9f7">에스퍼</option><option value="#e6e3df">무색</option></select></div></div>
-    <div class="two"><div><label for="f-price">가격(원)</label><input id="f-price" type="number" min="0" step="100" required></div>
+    <div class="two"><div><label for="f-price">가격(동)</label><input id="f-price" type="number" min="0" step="100" required></div>
       <div><label for="f-stock">재고</label><input id="f-stock" type="number" min="1" value="1" required></div></div>
     <label for="f-img">사진(선택)</label><input id="f-img" type="file" accept="image/*">
     <p class="err" id="err" role="alert"></p>
@@ -131,7 +131,7 @@ function save(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}cat
 cards=load("yar:cards",SEED);cart=load("yar:cart",{});
 var $=function(i){return document.getElementById(i)};
 function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
-function won(n){return Number(n).toLocaleString("ko-KR")+"원"}
+function won(n){return Number(n).toLocaleString("ko-KR")+"동"}
 function toast(t){var d=document.createElement("div");d.className="toast";d.textContent=t;document.body.appendChild(d);setTimeout(function(){d.remove()},1800)}
 function chips(){$("chips").innerHTML=RARS.map(function(r){return '<button class="chip" aria-pressed="'+(r===rar)+'" data-r="'+r+'">'+r+'</button>'}).join("")}
 $("chips").onclick=function(e){var r=e.target.dataset.r;if(r){rar=r;chips();render()}};
